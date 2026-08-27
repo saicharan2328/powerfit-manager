@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerFit Club Manager</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
+          <i data-lucide="dumbbell" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white">PowerFit <span class="text-amber-400">Hub</span></h1>
+          <p class="text-xs text-slate-400">Member Directory & Tracker</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="clearAllData()" class="text-xs px-3 py-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition">
+          Reset Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Metric Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
+        <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl">
+          <i data-lucide="users" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Members</p>
+          <h3 id="statTotal" class="text-2xl font-bold text-white mt-1">0</h3>
+        </div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
+        <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Active Plans</p>
+          <h3 id="statActive" class="text-2xl font-bold text-emerald-400 mt-1">0</h3>
+        </div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex items-center gap-4">
+        <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl">
+          <i data-lucide="flame" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Premium Members</p>
+          <h3 id="statPremium" class="text-2xl font-bold text-purple-400 mt-1">0</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid: Form + List -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Registration Form -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 h-fit">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i data-lucide="user-plus" class="w-5 h-5 text-amber-400"></i> New Registration
+        </h2>
+        <form id="memberForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+            <input required type="text" id="memberName" placeholder="e.g. Rahul Varma" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number</label>
+            <input required type="tel" id="memberPhone" placeholder="e.g. 9876543210" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Plan</label>
+              <select id="memberPlan" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Annual Premium">Annual Premium</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Goal</label>
+              <select id="memberGoal" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="Hypertrophy">Hypertrophy</option>
+                <option value="Weight Loss">Weight Loss</option>
+                <option value="Calisthenics">Calisthenics</option>
+                <option value="General Fitness">General Fitness</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 mt-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Member
+          </button>
+        </form>
+      </div>
+
+      <!-- Member Directory Table -->
+      <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="list" class="w-5 h-5 text-amber-400"></i> Active Roster
+            </h2>
+            <p class="text-xs text-slate-400">Stored safely in your local browser cache</p>
+          </div>
+          <div class="w-full sm:w-64">
+            <input type="text" id="searchInput" oninput="renderMembers()" placeholder="Search by name or phone..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="text-xs uppercase bg-slate-950/60 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-4 py-3 rounded-l-lg">Member</th>
+                <th class="px-4 py-3">Phone</th>
+                <th class="px-4 py-3">Plan</th>
+                <th class="px-4 py-3">Focus</th>
+                <th class="px-4 py-3 text-right rounded-r-lg">Action</th>
+              </tr>
+            </thead>
+            <tbody id="memberTableBody" class="divide-y divide-slate-800/60">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+          <div id="emptyState" class="hidden text-center py-12">
+            <i data-lucide="inbox" class="w-10 h-10 text-slate-600 mx-auto mb-2"></i>
+            <p class="text-sm text-slate-500">No records found. Register your first member!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let members = JSON.parse(localStorage.getItem('powerfit_members')) || [
+      { id: 1, name: 'Vikram Reddy', phone: '9848022338', plan: 'Annual Premium', goal: 'Calisthenics', date: '2026-08-01' },
+      { id: 2, name: 'Suresh Kumar', phone: '9440112233', plan: 'Monthly', goal: 'Hypertrophy', date: '2026-08-15' }
+    ];
+
+    function saveToStorage() {
+      localStorage.setItem('powerfit_members', JSON.stringify(members));
+      renderMembers();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const newMember = {
+        id: Date.now(),
+        name: document.getElementById('memberName').value.trim(),
+        phone: document.getElementById('memberPhone').value.trim(),
+        plan: document.getElementById('memberPlan').value,
+        goal: document.getElementById('memberGoal').value,
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      members.unshift(newMember);
+      saveToStorage();
+      document.getElementById('memberForm').reset();
+    }
+
+    function deleteMember(id) {
+      members = members.filter(m => m.id !== id);
+      saveToStorage();
+    }
+
+    function clearAllData() {
+      if (confirm('Are you sure you want to delete all member records?')) {
+        members = [];
+        saveToStorage();
+      }
+    }
+
+    function renderMembers() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = members.filter(m => 
+        m.name.toLowerCase().includes(query) || m.phone.includes(query)
+      );
+
+      const tbody = document.getElementById('memberTableBody');
+      const emptyState = document.getElementById('emptyState');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        filtered.forEach(m => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-900/40 transition';
+          tr.innerHTML = `
+            <td class="px-4 py-3.5 font-semibold text-white">${m.name}</td>
+            <td class="px-4 py-3.5 text-xs text-slate-400 font-mono">${m.phone}</td>
+            <td class="px-4 py-3.5">
+              <span class="px-2.5 py-1 text-xs rounded-full border ${
+                m.plan === 'Annual Premium' 
+                  ? 'border-purple-500/40 text-purple-300 bg-purple-500/10' 
+                  : 'border-blue-500/40 text-blue-300 bg-blue-500/10'
+              }">${m.plan}</span>
+            </td>
+            <td class="px-4 py-3.5 text-xs text-amber-400/90 font-medium">${m.goal}</td>
+            <td class="px-4 py-3.5 text-right">
+              <button onclick="deleteMember(${m.id})" class="text-slate-500 hover:text-red-400 transition">
+                <i data-lucide="trash-2" class="w-4 h-4 inline"></i>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Update Stats
+      document.getElementById('statTotal').textContent = members.length;
+      document.getElementById('statActive').textContent = members.length;
+      document.getElementById('statPremium').textContent = members.filter(m => m.plan.includes('Premium')).length;
+
+      // Re-init icons
+      lucide.createIcons();
+    }
+
+    // Initial load
+    renderMembers();
+  </script>
+</body>
+</html>
